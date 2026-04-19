@@ -11,7 +11,7 @@ fastify.register(fastifyCors, {
     origin: "*"
 })
 
-const db: Map<string, { refresh_token: string, access_token: string, expires_at: number, updated_at: number, profile?: string, picture?: string }> = new Map();
+const db: Map<string, { refresh_token: string, access_token: string, expires_at: number, updated_at: number, name: string, profile?: string, picture?: string }> = new Map();
 
 const {
     ROBLOX_OAUTH2_CLIENT_ID,
@@ -51,6 +51,7 @@ fastify.register(async (fastify) => {
         sessions.set(id, {
             token: undefined
         });
+
         return {
             id,
             url
@@ -87,12 +88,14 @@ fastify.register(async (fastify) => {
                     expires_at: Date.now() + token.expires_in,
                     updated_at: Date.now(),
 
+                    name: user.name,
                     profile: await urlToBase64(user.profile),
                     picture: await urlToBase64(user.picture)
                 });
 
                 const jwtToken = jwt.sign({
                     user_id: user.sub,
+                    name: user.name,
                     profile: await urlToBase64(user.profile),
                     picture: await urlToBase64(user.picture),
                     updated_at: Date.now(),
