@@ -52,6 +52,8 @@ fastify.register(async (fastify) => {
             token: undefined
         });
 
+        console.log("STARTED");
+
         return {
             id,
             url
